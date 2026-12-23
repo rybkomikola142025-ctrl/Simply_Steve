@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "clearview",
+  "version": "1.0.0",
+  "name": "ClearView Performance",
+  "description": "Render distance presets and mob AI throttling",
+  "environment": "client",
+  "entrypoints": { "client": ["com.clearview.mod.ClearViewClient"] },
+  "mixins": ["clearview.mixins.json"],
+  "depends": { "fabricloader": ">=0.7.0", "fabric": "*", "minecraft": "1.14.4" }
+}
