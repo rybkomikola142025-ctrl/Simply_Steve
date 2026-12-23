@@ -3,6 +3,6 @@
   "package": "com.clearview.mod.mixin",
   "compatibilityLevel": "JAVA_8",
   "mixins": ["MixinMobEntity"],
-  "client": ["MixinEntityRenderDispatcher", "MixinMinecraftClient"],
+  "client": ["MixinEntityRenderDispatcher", "MixinMinecraftClient", "MixinSpriteAtlasTexture", "MixinGameRenderer"],
   "injectors": { "defaultRequire": 1 }
 }

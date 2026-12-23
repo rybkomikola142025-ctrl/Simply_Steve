@@ -8,6 +8,9 @@ import net.minecraft.client.options.ParticlesOption;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.LiteralText;
 
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
+
 public class ConfigScreen extends Screen {
     private static final int[] PRESETS = {4, 6, 8, 12, 16, 24, 32};
 
@@ -18,35 +21,38 @@ public class ConfigScreen extends Screen {
     @Override
     protected void init() {
         ClearViewConfig c = ClearViewConfig.INSTANCE;
-        int x = width / 2 - 100;
+        int left = width / 2 - 154;
+        int right = width / 2 + 4;
         int y = height / 8;
-        addButton(new ButtonWidget(x, y, 200, 20, "Render distance: " + c.renderDistance, b -> {
+        addButton(new ButtonWidget(left, y, 150, 20, "Distance: " + c.renderDistance, b -> {
             int next = PRESETS[0];
             for (int p : PRESETS) {
                 if (p > c.renderDistance) { next = p; break; }
             }
             c.renderDistance = next;
             minecraft.options.viewDistance = next;
-            b.setMessage("Render distance: " + next);
+            b.setMessage("Distance: " + next);
         }));
-        addButton(new ButtonWidget(x, y + 24, 200, 20, "Mob AI throttle: " + c.mobAiThrottle, b -> {
-            c.mobAiThrottle = !c.mobAiThrottle;
-            b.setMessage("Mob AI throttle: " + c.mobAiThrottle);
+        toggle(right, y, "Mob AI saver", () -> c.mobAiThrottle, v -> c.mobAiThrottle = v);
+        toggle(left, y + 24, "Hide far mobs", () -> c.cullFar, v -> c.cullFar = v);
+        toggle(right, y + 24, "Hide behind walls", () -> c.cullHidden, v -> c.cullHidden = v);
+        toggle(left, y + 48, "30 FPS in menus", () -> c.menuFpsLimit, v -> c.menuFpsLimit = v);
+        toggle(right, y + 48, "No animations", () -> c.noAnimations, v -> c.noAnimations = v);
+        toggle(left, y + 72, "No rain/snow", () -> c.noWeather, v -> c.noWeather = v);
+        toggle(right, y + 72, "Auto FPS", () -> c.autoFps, v -> c.autoFps = v);
+        addButton(new ButtonWidget(left, y + 96, 150, 20, "Phone mode", b -> phoneMode()));
+        addButton(new ButtonWidget(right, y + 96, 150, 20, "Done", b -> onClose()));
+    }
+
+    private void toggle(int x, int y, String name, BooleanSupplier get, Consumer<Boolean> set) {
+        addButton(new ButtonWidget(x, y, 150, 20, label(name, get.getAsBoolean()), b -> {
+            set.accept(!get.getAsBoolean());
+            b.setMessage(label(name, get.getAsBoolean()));
         }));
-        addButton(new ButtonWidget(x, y + 48, 200, 20, "Hide far mobs/items: " + c.cullFar, b -> {
-            c.cullFar = !c.cullFar;
-            b.setMessage("Hide far mobs/items: " + c.cullFar);
-        }));
-        addButton(new ButtonWidget(x, y + 72, 200, 20, "Hide mobs behind walls: " + c.cullHidden, b -> {
-            c.cullHidden = !c.cullHidden;
-            b.setMessage("Hide mobs behind walls: " + c.cullHidden);
-        }));
-        addButton(new ButtonWidget(x, y + 96, 200, 20, "30 FPS in menus: " + c.menuFpsLimit, b -> {
-            c.menuFpsLimit = !c.menuFpsLimit;
-            b.setMessage("30 FPS in menus: " + c.menuFpsLimit);
-        }));
-        addButton(new ButtonWidget(x, y + 120, 200, 20, "Phone mode", b -> phoneMode()));
-        addButton(new ButtonWidget(x, y + 144, 200, 20, "Done", b -> onClose()));
+    }
+
+    private static String label(String name, boolean on) {
+        return name + ": " + (on ? "ON" : "OFF");
     }
 
     private void phoneMode() {

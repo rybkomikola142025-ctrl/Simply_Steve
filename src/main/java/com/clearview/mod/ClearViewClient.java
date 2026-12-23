@@ -26,6 +26,7 @@ public class ClearViewClient implements ClientModInitializer {
                 client.options.viewDistance = ClearViewConfig.INSTANCE.renderDistance;
                 applied = true;
             }
+            AutoFps.tick(client);
             if (key.isPressed() && client.currentScreen == null) {
                 client.openScreen(new ConfigScreen());
             }

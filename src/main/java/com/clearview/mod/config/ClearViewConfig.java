@@ -21,6 +21,9 @@ public class ClearViewConfig {
     public double cullDistance = 32.0D;
     public boolean cullHidden = true;
     public boolean menuFpsLimit = true;
+    public boolean noAnimations = true;
+    public boolean noWeather = true;
+    public boolean autoFps = false;
 
     public static final ClearViewConfig INSTANCE = load();
 
