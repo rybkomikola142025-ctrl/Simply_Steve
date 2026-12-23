@@ -25,9 +25,9 @@ public final class Culling {
         if (now - r.time >= 150) {
             r.time = now;
             Box box = entity.getBoundingBox();
-            r.hidden = blocked(entity, camera, box.minY + 0.1D)
-                    && blocked(entity, camera, (box.minY + box.maxY) / 2.0D)
-                    && blocked(entity, camera, box.maxY);
+            r.hidden = blocked(entity, camera, box.y1 + 0.1D)
+                    && blocked(entity, camera, (box.y1 + box.y2) / 2.0D)
+                    && blocked(entity, camera, box.y2);
         }
         return r.hidden;
     }
