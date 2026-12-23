@@ -12,3 +12,7 @@ jobs:
       - run: gradle build --stacktrace
       - uses: actions/upload-artifact@v4
         with: { name: mod-jar, path: build/libs/*.jar }
+      - name: inspect
+        run: |
+          J=$(find . ~/.gradle -name '*minecraft*.jar' | grep -E '1\.14\.4.*yarn' | grep -v sources | head -1)
+          for c in texture.SpriteAtlasTexture render.GameRenderer; do javap -p -cp "$J" net.minecraft.client.$c | grep -iE 'class|anim|tick|weather|rain' | sed 's/^/SIG /'; done
