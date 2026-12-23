@@ -17,6 +17,10 @@ public class ClearViewConfig {
     public boolean mobAiThrottle = true;
     public double throttleDistance = 48.0D;
     public int skipTicks = 3;
+    public boolean cullFar = true;
+    public double cullDistance = 32.0D;
+    public boolean cullHidden = true;
+    public boolean menuFpsLimit = true;
 
     public static final ClearViewConfig INSTANCE = load();
 
