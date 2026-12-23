@@ -12,3 +12,8 @@ jobs:
       - run: gradle build --stacktrace
       - uses: actions/upload-artifact@v4
         with: { name: mod-jar, path: build/libs/*.jar }
+      - name: inspect
+        run: |
+          J=$(find . ~/.gradle -name '*minecraft*.jar' | grep -E '1\.14\.4.*(yarn|net.fabricmc)' | grep -v sources | head -1); echo "JAR=$J"
+          for c in client.render.entity.EntityRenderDispatcher client.MinecraftClient client.util.Window client.options.GameOptions world.RayTraceContext; do javap -p -cp "$J" net.minecraft.$c | grep -iE 'class|shouldRender|framerate|fps|focus|cloud|fancy|particle|shadow|smooth|ao;|viewDist|RayTraceContext\(' | sed 's/^/SIG /'; done
+          javap -p -cp "$J" net.minecraft.world.BlockView | grep -i rayTrace | sed 's/^/SIG /'
