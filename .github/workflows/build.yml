@@ -12,3 +12,9 @@ jobs:
       - run: gradle build --stacktrace
       - uses: actions/upload-artifact@v4
         with: { name: mod-jar, path: build/libs/*.jar }
+      - name: modinfo
+        run: |
+          for m in lazydfu phosphor; do
+            echo "INFO $m $(curl -s https://api.modrinth.com/v2/project/$m | jq -c .license.id)"
+            curl -s -G https://api.modrinth.com/v2/project/$m/version --data-urlencode 'game_versions=["1.14.4"]' --data-urlencode 'loaders=["fabric"]' | jq -r '.[] | "INFO \(.version_number) \(.id) \(.date_published)"'
+          done
